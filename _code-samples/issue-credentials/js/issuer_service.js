@@ -1,4 +1,5 @@
 import express from "express";
+import helmet from "helmet";
 import morgan from 'morgan';
 import inquirer from "inquirer";
 import dotenv from "dotenv";
@@ -60,6 +61,7 @@ async function main() {
 
   // Define Express app ------------------------------------------------------
   const app = express();
+  app.use(helmet());
   app.use(morgan('common')); // Logger
   app.use(express.json()); // Middleware to parse JSON requests
 
